@@ -1,10 +1,6 @@
 ---
 layout: default
 ---
-<section class="intro">
-  <p>{{ site.title }} is a {{ site.tagline | downcase }} based in {{ site.location }}.</p>
-</section>
-
 {% assign projects = site.pages | where_exp: "p", "p.dir contains '/projects/'" | sort: "order" %}
 <section class="grid">
   {% for p in projects %}
