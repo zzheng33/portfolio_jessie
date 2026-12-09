@@ -7,7 +7,8 @@
   --muted: #bebebe;
   --sub: #8a8a8a;
   --bg: #fff;
-  --edge: min(2vw, 38.4px);
+  /* 按比例留白：参考网站在 2304 宽屏幕上左右各留约 10%，图片间隔约 0.43%，行距约 0.6% */
+  --edge: 10vw;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -20,9 +21,6 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 main { min-height: 70vh; }
 
-/* 整站最宽 1920px，超出部分两边留白（与参考网站一致） */
-.site-header, .grid, .site-footer { max-width: 1920px; margin-left: auto; margin-right: auto; }
-
 /* ===== 顶部 ===== */
 .site-header {
   position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96);
@@ -34,7 +32,7 @@ main { min-height: 70vh; }
 .site-header nav a:hover, .site-header nav a.active { color: #252525; }
 
 /* ===== 首页网格 ===== */
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(10px, .73vw, 14px) clamp(6px, .52vw, 10px); padding: 24px var(--edge) 0; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6vw .43vw; padding: 3vw var(--edge) 0; }
 .card { position: relative; display: block; }
 .card .thumb { aspect-ratio: 1 / 1; overflow: hidden; background: #f2f2f2; }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -84,6 +82,8 @@ main { min-height: 70vh; }
 
 /* ===== iPad 竖屏及以下：作品图片贴边，文字两侧留 5% ===== */
 @media (max-width: 800px) {
+  :root { --edge: 4vw; }
+  .grid { gap: 8px; }
   .gallery { width: 100%; }
   .project-head, .text-block { width: 90%; }
   .about { grid-template-columns: 1fr; gap: 40px; padding-top: 80px; }
