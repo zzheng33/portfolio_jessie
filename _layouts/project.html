@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign dir = page.dir %}
+{% assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "name" %}
+<article class="project">
+  <header class="project-head">
+    <h1>{{ page.title }}</h1>
+    <dl class="meta">
+      {% if page.category %}<div><dt>Type</dt><dd>{{ page.category }}</dd></div>{% endif %}
+      {% if page.client %}<div><dt>Client</dt><dd>{{ page.client }}</dd></div>{% endif %}
+      {% if page.year %}<div><dt>Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
+    </dl>
+    <div class="description">{{ content }}</div>
+  </header>
+
+  <div class="gallery">
+    {% for f in files %}
+      {% assign ext = f.extname | downcase %}
+      {% unless ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}{% continue %}{% endunless %}
+      {% if f.basename == "cover" %}{% continue %}{% endif %}
+      <img src="{{ f.path | relative_url }}" alt="{{ page.title }}" loading="lazy">
+    {% endfor %}
+  </div>
+
+  {% assign all = site.pages | where_exp: "p", "p.dir contains '/projects/'" | sort: "order" %}
+  {% for p in all %}
+    {% if p.url == page.url %}
+      {% assign i = forloop.index0 | plus: 1 %}
+      {% if i >= all.size %}{% assign i = 0 %}{% endif %}
+      {% assign next = all[i] %}
+    {% endif %}
+  {% endfor %}
+  <nav class="project-nav">
+    <a href="{{ '/' | relative_url }}">← All work</a>
+    {% if next and next.url != page.url %}<a href="{{ next.url | relative_url }}">Next: {{ next.title }} →</a>{% endif %}
+  </nav>
+</article>
