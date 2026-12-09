@@ -7,13 +7,12 @@ permalink: /about/
 <div class="about-photo"><img src="{{ '/assets/portrait.jpg' | relative_url }}" alt="Portrait"></div>
 <div class="about-text" markdown="1">
 
-<!-- 占位文字：请替换成 Jessica 自己的介绍 -->
-Jessica Guo is a graphic designer working across identity, editorial and poster design. She enjoys bold typography, clear systems and the small details that make printed matter feel alive.
+I'm Jessica, a graphic designer currently based in Chicago. I grew up in Fargo, North Dakota. I enjoy finding different ways to push creative boundaries and tell stories through color and design.
 
-Previously at Studio Placeholder. Currently open for freelance projects and collaborations.
+When I am not designing, you can find me working on beaded crafts, photography, or watching videos on different types of food.
 
 ### Services
-Brand identity · Editorial & book design · Posters · Packaging · Illustration
+Graphic design · Illustration · Photography
 
 ### Contact
 <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.instagram != "" %}<br><a href="https://instagram.com/{{ site.instagram }}">Instagram</a>{% endif %}<br>

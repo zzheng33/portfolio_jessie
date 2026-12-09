@@ -1,9 +1,10 @@
 # ===== 网站基本信息（可随时修改）=====
+# 首页介绍文字在 index.html 顶部
 title: "Jessica Guo"                 # 网站名 / 作者名
-tagline: "Graphic Designer"          # 占位：一句话介绍
+tagline: "Graphic Design, Illustration, and Photography"   # 名字下面的一行字
 email: "hello@example.com"           # 占位：联系邮箱
 instagram: ""                        # 可选：Instagram 用户名，不填则不显示
-location: "City, Country"            # 占位：所在城市
+location: "Chicago, IL"
 
 # GitHub Pages 地址相关（仓库名改了的话这里也要改）
 url: "https://zzheng33.github.io"

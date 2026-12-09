@@ -1,7 +1,7 @@
 ---
 title: "Jewelry"
 category: "Photography, retouching & layout"
-order: 6
+order: 14   # Drive 文件夹名没有编号，暂时排在最后
 # year: 文件夹里没有年份，需要的话请补上
 gallery:
   - [01.jpg, 02.jpg]

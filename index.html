@@ -2,6 +2,10 @@
 layout: default
 ---
 {% assign projects = site.pages | where_exp: "p", "p.dir contains '/projects/'" | sort: "order" %}
+<section class="intro">
+  <p>I'm Jessica, a graphic designer currently based in Chicago. I grew up in Fargo, North Dakota. I enjoy finding different ways to push creative boundaries and tell stories through color and design.</p>
+  <p>When I am not designing, you can find me working on beaded crafts, photography, or watching videos on different types of food.</p>
+</section>
 <section class="grid">
   {% for p in projects %}
     {% assign dir = p.dir %}

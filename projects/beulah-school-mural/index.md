@@ -3,7 +3,7 @@ title: "Beulah School Mural"
 category: "Environmental graphics"
 client: "Beulah High School"   # 猜测：根据墙上的文字
 year: 2021
-order: 11
+order: 8   # 来自 Drive 文件夹名前的编号
 gallery:
   - 01.jpg
   - [02.jpg, 03.jpg]

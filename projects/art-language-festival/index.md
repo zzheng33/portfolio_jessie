@@ -3,12 +3,13 @@ title: "Art & Language Festival 2026"
 category: "Event branding"
 client: "Concept Schools"   # 猜测：海报写 "Presented by Concept Schools"，场地 Copernicus Center，请确认
 year: 2026
-order: 2
+order: 1   # 来自 Drive 文件夹名前的编号
 gallery:
   - 01.jpg
+  - [09.jpg, 02.jpg]
   - 05.jpg
-  - [02.jpg, 07.jpg, 08.jpg]
   - [03.jpg, 04.jpg]
+  - [07.jpg, 08.jpg]
   - small: 06.jpg
 ---
 

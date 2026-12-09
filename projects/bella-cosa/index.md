@@ -3,7 +3,7 @@ title: "Bella Cosa Jewelers"
 category: "Advertising & social media"
 client: "Bella Cosa Jewelers"
 year: 2023
-order: 7
+order: 4   # 来自 Drive 文件夹名前的编号
 gallery:
   - 01.jpg
   - [02.jpg, 03.jpg]
