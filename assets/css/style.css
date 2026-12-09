@@ -24,19 +24,20 @@ main { min-height: 70vh; }
 /* ===== 顶部 ===== */
 .site-header {
   position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96);
-  display: flex; justify-content: space-between; align-items: center;
-  height: 84px; padding: 0 var(--edge);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+  padding: 26px var(--edge) 22px;
 }
-.brand { display: flex; flex-direction: column; gap: 7px; }
+.brand { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.site-header nav { display: flex; white-space: nowrap; padding-top: 4px; }
 .tagline { font-size: 14px; color: var(--muted); letter-spacing: .01em; }
 .logo { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-stretch: 125%; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.01em; line-height: 1; }
 .site-header nav a { margin-left: 30px; font-size: 15px; color: var(--muted); transition: color .2s; }
 .site-header nav a:hover, .site-header nav a.active { color: #252525; }
 
 /* ===== 首页网格 ===== */
-.intro { max-width: calc(760px + 2 * var(--edge)); padding: 3vw var(--edge) 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; }
+.intro { max-width: calc(640px + 2 * var(--edge)); padding: 4vw var(--edge) 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; color: #333; }
 .intro p + p { margin-top: .9em; }
-.intro + .grid { padding-top: 3vw; }
+.intro + .grid { padding-top: 5vw; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6vw .43vw; padding: 3vw var(--edge) 0; }
 .card { position: relative; display: block; }
 .card .thumb { aspect-ratio: 1 / 1; overflow: hidden; background: #f2f2f2; }
@@ -100,9 +101,11 @@ main { min-height: 70vh; }
 /* ===== 手机 ===== */
 @media (max-width: 540px) {
   :root { --edge: 5vw; }
-  .site-header { height: 72px; }
-  .tagline { font-size: 12px; }
-  .intro { padding-top: 24px; }
+  .site-header { padding: 18px var(--edge) 16px; }
+  .logo { font-size: 22px; }
+  .tagline { font-size: 11.5px; letter-spacing: 0; }
+  .site-header nav a { font-size: 14px; }
+  .intro { padding-top: 28px; font-size: 16px; line-height: 1.55; }
   .intro + .grid { padding-top: 24px; }
   .site-header nav a { margin-left: 20px; }
   .grid { grid-template-columns: 1fr; gap: 0; }
