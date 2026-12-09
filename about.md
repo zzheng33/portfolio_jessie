@@ -15,7 +15,7 @@ When I am not designing, you can find me working on beaded crafts, photography, 
 Graphic design · Illustration · Photography
 
 ### Contact
-<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.instagram != "" %}<br><a href="https://instagram.com/{{ site.instagram }}">Instagram</a>{% endif %}<br>
+<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.phone != "" %}<br><a href="tel:{{ site.phone | replace: ".", "" }}">{{ site.phone }}</a>{% endif %}{% if site.instagram != "" %}<br><a href="https://instagram.com/{{ site.instagram }}">Instagram</a>{% endif %}<br>
 {{ site.location }}
 
 </div>

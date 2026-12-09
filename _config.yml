@@ -2,7 +2,8 @@
 # 首页介绍文字在 index.html 顶部
 title: "Jessica Guo"                 # 网站名 / 作者名
 tagline: "Graphic Design, Illustration, and Photography"   # 名字下面的一行字
-email: "hello@example.com"           # 占位：联系邮箱
+email: "jessicaguoart@gmail.com"     # 联系邮箱
+phone: "701.730.9531"                # 电话，不想显示就留空 ""
 instagram: ""                        # 可选：Instagram 用户名，不填则不显示
 location: "Chicago, IL"
 

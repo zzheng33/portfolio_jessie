@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
   <span>
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.phone != "" %} · <a href="tel:{{ site.phone | replace: ".", "" }}">{{ site.phone }}</a>{% endif %}
     {% if site.instagram != "" %} · <a href="https://instagram.com/{{ site.instagram }}">Instagram</a>{% endif %}
   </span>
 </footer>
