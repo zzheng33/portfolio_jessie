@@ -3,32 +3,60 @@ layout: default
 ---
 {% assign dir = page.dir %}
 {% assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "name" %}
+{% assign images = "" | split: "" %}
+{% for f in files %}
+  {% assign ext = f.extname | downcase %}
+  {% unless ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}{% continue %}{% endunless %}
+  {% if f.basename == "cover" %}{% continue %}{% endif %}
+  {% assign images = images | push: f.name %}
+{% endfor %}
+{% capture base %}{{ page.dir | relative_url }}{% endcapture %}
+
 <article class="project">
   <header class="project-head">
     <h1>{{ page.title }}</h1>
-    <dl class="meta">
-      {% if page.category %}<div><dt>Type</dt><dd>{{ page.category }}</dd></div>{% endif %}
-      {% if page.client %}<div><dt>Client</dt><dd>{{ page.client }}</dd></div>{% endif %}
-      {% if page.year %}<div><dt>Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
-    </dl>
+    <p class="meta">{{ page.category }}{% if page.client %} · {{ page.client }}{% endif %}{% if page.year %} · {{ page.year }}{% endif %}</p>
     <div class="description">{{ content }}</div>
   </header>
 
   <div class="gallery">
-    {% for f in files %}
-      {% assign ext = f.extname | downcase %}
-      {% unless ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}{% continue %}{% endunless %}
-      {% if f.basename == "cover" %}{% continue %}{% endif %}
-      <img src="{{ f.path | relative_url }}" alt="{{ page.title }}" loading="lazy">
+  {% if page.gallery %}
+    {% comment %} 手动排版：见 README {% endcomment %}
+    {% for item in page.gallery %}
+      {% assign j = item | jsonify %}
+      {% assign c = j | slice: 0 %}
+      {% if c == "[" %}
+        <div class="row">{% for img in item %}<img src="{{ base }}{{ img }}" alt="{{ page.title }}" loading="lazy">{% endfor %}</div>
+      {% elsif c == "{" %}
+        {% if item.small %}<div class="row small"><img src="{{ base }}{{ item.small }}" alt="{{ page.title }}" loading="lazy"></div>{% endif %}
+        {% if item.text %}<div class="text-block">{{ item.text | markdownify }}</div>{% endif %}
+      {% else %}
+        <div class="row"><img src="{{ base }}{{ item }}" alt="{{ page.title }}" loading="lazy"></div>
+      {% endif %}
     {% endfor %}
+  {% else %}
+    {% comment %} 自动排版：按文件名顺序，依次 1 张大图、2 张并排、3 张并排、2 张并排……{% endcomment %}
+    {% assign pattern = "1,2,3,2,1,3" | split: "," %}
+    {% assign i = 0 %}
+    {% assign p = 0 %}
+    {% for step in images %}
+      {% if i >= images.size %}{% break %}{% endif %}
+      {% assign k = p | modulo: pattern.size %}
+      {% assign n = pattern[k] | plus: 0 %}
+      {% assign row = images | slice: i, n %}
+      <div class="row">{% for img in row %}<img src="{{ base }}{{ img }}" alt="{{ page.title }}" loading="lazy">{% endfor %}</div>
+      {% assign i = i | plus: n %}
+      {% assign p = p | plus: 1 %}
+    {% endfor %}
+  {% endif %}
   </div>
 
   {% assign all = site.pages | where_exp: "p", "p.dir contains '/projects/'" | sort: "order" %}
-  {% for p in all %}
-    {% if p.url == page.url %}
-      {% assign i = forloop.index0 | plus: 1 %}
-      {% if i >= all.size %}{% assign i = 0 %}{% endif %}
-      {% assign next = all[i] %}
+  {% for q in all %}
+    {% if q.url == page.url %}
+      {% assign ni = forloop.index0 | plus: 1 %}
+      {% if ni >= all.size %}{% assign ni = 0 %}{% endif %}
+      {% assign next = all[ni] %}
     {% endif %}
   {% endfor %}
   <nav class="project-nav">
@@ -36,3 +64,19 @@ layout: default
     {% if next and next.url != page.url %}<a href="{{ next.url | relative_url }}">Next: {{ next.title }} →</a>{% endif %}
   </nav>
 </article>
+
+<script>
+/* 同一行的图片等高：按每张图的宽高比分配宽度；单独一行的竖图自动缩小居中 */
+document.querySelectorAll('.gallery .row').forEach(function (row) {
+  var imgs = row.querySelectorAll('img');
+  imgs.forEach(function (img) {
+    function fit() {
+      if (!img.naturalWidth) return;
+      var r = img.naturalWidth / img.naturalHeight;
+      if (imgs.length === 1 && r < 1) row.classList.add('small');
+      if (!row.classList.contains('small')) img.style.flexGrow = r;
+    }
+    img.complete ? fit() : img.addEventListener('load', fit);
+  });
+});
+</script>
