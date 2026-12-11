@@ -1,6 +1,6 @@
 ---
 title: "Red River Pilots"
-category: "Sports branding / Web / Print"
+category: "Sports Branding / Web / Print"
 client: "Red River Pilots"
 year: 2022
 order: 6   # 来自 Drive 文件夹名前的编号

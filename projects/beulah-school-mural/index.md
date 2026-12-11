@@ -1,6 +1,6 @@
 ---
 title: "Beulah School Mural"
-category: "Environmental graphics"
+category: "Environmental Graphics"
 client: "Beulah High School"   # 猜测：根据墙上的文字
 year: 2021
 order: 8   # 来自 Drive 文件夹名前的编号

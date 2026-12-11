@@ -1,6 +1,6 @@
 ---
 title: "Catopia"
-category: "Branding & visual identity"
+category: "Branding & Visual Identity"
 year: 2025
 order: 7   # 来自 Drive 文件夹名前的编号
 gallery:

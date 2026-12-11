@@ -1,6 +1,6 @@
 ---
 title: "ICON Architectural Group"
-category: "Brand identity / Marketing"
+category: "Brand Identity / Marketing"
 client: "ICON Architectural Group"
 year: 2021
 order: 5   # 来自 Drive 文件夹名前的编号

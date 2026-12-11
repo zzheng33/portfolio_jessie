@@ -1,6 +1,6 @@
 ---
 title: "Worlds Apart"
-category: "Poster / Event graphics"
+category: "Poster / Event Graphics"
 client: "Concept Schools"   # 猜测：海报上有 Concept Schools 标志，请确认
 year: 2027
 order: 3   # 来自 Drive 文件夹名前的编号

@@ -1,6 +1,6 @@
 ---
 title: "Concept Schools Marketing"
-category: "Print & digital marketing"
+category: "Print & Digital Marketing"
 client: "Concept Schools"
 year: 2026
 order: 2   # 来自 Drive 文件夹名前的编号

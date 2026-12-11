@@ -1,6 +1,6 @@
 ---
 title: "University of North Dakota"
-category: "Event graphics / Print / Wayfinding"
+category: "Event Graphics / Print / Wayfinding"
 client: "University of North Dakota"
 year: 2020
 order: 13   # Drive 文件夹名没有编号，暂时排在最后

@@ -1,6 +1,6 @@
 ---
 title: "Pleasant Sheep & Big Grey Wolf"
-category: "Character illustration & animation"
+category: "Character Illustration & Animation"
 year: 2025
 order: 15   # Drive 文件夹名没有编号，暂时排在最后
 gallery:

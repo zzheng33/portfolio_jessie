@@ -1,6 +1,6 @@
 ---
 title: "Spring Festival Gala 2025"
-category: "Invitation / Event graphics"
+category: "Invitation / Event Graphics"
 client: "UCAFM"   # 文件夹名里的缩写，全称请确认
 year: 2025
 order: 11   # 来自 Drive 文件夹名前的编号

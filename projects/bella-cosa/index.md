@@ -1,6 +1,6 @@
 ---
 title: "Bella Cosa Jewelers"
-category: "Advertising & social media"
+category: "Advertising & Social Media"
 client: "Bella Cosa Jewelers"
 year: 2023
 order: 4   # 来自 Drive 文件夹名前的编号
