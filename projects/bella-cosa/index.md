@@ -8,7 +8,7 @@ gallery:
   - 01.jpg
   - [02.jpg, 03.jpg]
   - [04.jpg, 05.jpg]
-  - full: 06.jpg   # 邮件设计：竖图也占满整行宽度
+  - full: 07-emails.jpg   # 邮件设计：竖图也占满整行宽度
 ---
 
 Seasonal campaigns, social media graphics and email design for Bella Cosa Jewelers, built around the brand's signature blue box.
