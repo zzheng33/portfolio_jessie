@@ -29,6 +29,7 @@ layout: default
         <div class="row">{% for img in item %}<img src="{{ base }}{{ img }}" alt="{{ page.title }}" loading="lazy">{% endfor %}</div>
       {% elsif c == "{" %}
         {% if item.stack %}<div class="stack">{% for img in item.stack %}<img src="{{ base }}{{ img }}" alt="{{ page.title }}" loading="lazy">{% endfor %}</div>{% endif %}
+        {% if item.full %}<div class="row full"><img src="{{ base }}{{ item.full }}" alt="{{ page.title }}" loading="lazy"></div>{% endif %}
         {% if item.small %}<div class="row small"><img src="{{ base }}{{ item.small }}" alt="{{ page.title }}" loading="lazy"></div>{% endif %}
         {% if item.text %}<div class="text-block">{{ item.text | markdownify }}</div>{% endif %}
       {% else %}
@@ -74,7 +75,7 @@ document.querySelectorAll('.gallery .row').forEach(function (row) {
     function fit() {
       if (!img.naturalWidth) return;
       var r = img.naturalWidth / img.naturalHeight;
-      if (imgs.length === 1 && r < 1) row.classList.add('small');
+      if (imgs.length === 1 && r < 1 && !row.classList.contains('full')) row.classList.add('small');
       if (!row.classList.contains('small')) img.style.flexGrow = r;
     }
     img.complete ? fit() : img.addEventListener('load', fit);
