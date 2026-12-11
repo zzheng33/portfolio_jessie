@@ -61,6 +61,7 @@ main { min-height: 70vh; }
 .gallery .row { display: flex; gap: 8px; align-items: flex-start; }
 .gallery .row img { flex: 1 1 0; min-width: 0; width: 100%; }
 .gallery .row.small { justify-content: center; }
+.gallery .row.full img { flex: 1 1 100% !important; }
 .gallery .row.small img { flex: 0 1 auto !important; width: 44%; }
 /* 长图拼接：多张切片上下无缝相连，占满宽度 */
 .gallery .stack img { display: block; width: 100%; }
